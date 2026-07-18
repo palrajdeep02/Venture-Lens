@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <circle cx="16" cy="16" r="12" fill="#0C061A" stroke="url(#gradient)" strokeWidth="3" />
+  <circle cx="16" cy="16" r="6" stroke="#06B6D4" strokeWidth="2" fill="none" opacity="0.8" />
+  <line x1="16" y1="2" x2="16" y2="6" stroke="#D946EF" strokeWidth="2" strokeLinecap="round" />
+  <line x1="16" y1="26" x2="16" y2="30" stroke="#D946EF" strokeWidth="2" strokeLinecap="round" />
+  <line x1="2" y1="16" x2="6" y2="16" stroke="#D946EF" strokeWidth="2" strokeLinecap="round" />
+  <line x1="26" y1="16" x2="30" y2="16" stroke="#D946EF" strokeWidth="2" strokeLinecap="round" />
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D946EF" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+</svg>

@@ -4,7 +4,7 @@ import React from "react";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { LogOut, LayoutDashboard, Database, ClipboardList } from "lucide-react";
+import { LogOut, LayoutDashboard, Database, ClipboardList, Binoculars } from "lucide-react";
 
 export function Navigation() {
   const { data: session } = useSession();
@@ -14,7 +14,8 @@ export function Navigation() {
       <header className="max-w-6xl mx-auto h-16 rounded-2xl glass-panel border border-white/10 px-6 flex items-center justify-between shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
         {/* Left: Logo & Status */}
         <div className="flex items-center gap-4">
-          <Link href="/dashboard" className="flex items-center gap-2 focus:outline-none">
+          <Link href="/dashboard" className="flex items-center gap-2 focus:outline-none group">
+            <Binoculars className="h-5 w-5 text-primary group-hover:rotate-6 transition-transform duration-300" />
             <span className="text-lg font-black bg-gradient-to-r from-primary via-[#C084FC] to-secondary bg-clip-text text-transparent tracking-widest uppercase">
               Venture Lens
             </span>

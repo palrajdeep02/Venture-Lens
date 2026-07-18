@@ -26,6 +26,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Venture Lens — AI Startup Feasibility Evaluator",
   description: "Assess startup business ideas, target markets, and audiences with objective, structured AI analytics.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
