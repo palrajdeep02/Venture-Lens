@@ -33,58 +33,58 @@
 }
 
 :root {
-  --background: #0F1B2B;
-  --foreground: #E8ECF1;
+  --background: #07040A;
+  --foreground: #EFE9FC;
   
-  --card: #1C2E42;
-  --card-foreground: #E8ECF1;
+  --card: rgba(19, 13, 29, 0.45);
+  --card-foreground: #EFE9FC;
   
-  --popover: #1C2E42;
-  --popover-foreground: #E8ECF1;
+  --popover: #0D0814;
+  --popover-foreground: #EFE9FC;
   
-  --primary: #C9A24B;
-  --primary-foreground: #0F1B2B;
+  --primary: #D946EF;
+  --primary-foreground: #07040A;
   
-  --secondary: #5B7A99;
-  --secondary-foreground: #E8ECF1;
+  --secondary: #06B6D4;
+  --secondary-foreground: #EFE9FC;
   
-  --muted: #152438;
-  --muted-foreground: #5B7A99;
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: #94A3B8;
   
-  --accent: #C9A24B;
-  --accent-foreground: #0F1B2B;
+  --accent: #10B981;
+  --accent-foreground: #07040A;
   
-  --destructive: #E4574A;
-  --destructive-foreground: #E8ECF1;
+  --destructive: #EF4444;
+  --destructive-foreground: #EFE9FC;
   
-  --border: rgba(91, 122, 153, 0.3);
-  --input: rgba(91, 122, 153, 0.2);
-  --ring: #C9A24B;
+  --border: rgba(168, 85, 247, 0.15);
+  --input: rgba(168, 85, 247, 0.08);
+  --ring: rgba(217, 70, 239, 0.5);
   
-  --radius: 0.5rem;
+  --radius: 1rem;
 }
 
 /* Force dark theme dashboard styling throughout */
 .dark {
-  --background: #0F1B2B;
-  --foreground: #E8ECF1;
-  --card: #1C2E42;
-  --card-foreground: #E8ECF1;
-  --popover: #1C2E42;
-  --popover-foreground: #E8ECF1;
-  --primary: #C9A24B;
-  --primary-foreground: #0F1B2B;
-  --secondary: #5B7A99;
-  --secondary-foreground: #E8ECF1;
-  --muted: #152438;
-  --muted-foreground: #5B7A99;
-  --accent: #C9A24B;
-  --accent-foreground: #0F1B2B;
-  --destructive: #E4574A;
-  --destructive-foreground: #E8ECF1;
-  --border: rgba(91, 122, 153, 0.3);
-  --input: rgba(91, 122, 153, 0.2);
-  --ring: #C9A24B;
+  --background: #07040A;
+  --foreground: #EFE9FC;
+  --card: rgba(19, 13, 29, 0.45);
+  --card-foreground: #EFE9FC;
+  --popover: #0D0814;
+  --popover-foreground: #EFE9FC;
+  --primary: #D946EF;
+  --primary-foreground: #07040A;
+  --secondary: #06B6D4;
+  --secondary-foreground: #EFE9FC;
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: #94A3B8;
+  --accent: #10B981;
+  --accent-foreground: #07040A;
+  --destructive: #EF4444;
+  --destructive-foreground: #EFE9FC;
+  --border: rgba(168, 85, 247, 0.15);
+  --input: rgba(168, 85, 247, 0.08);
+  --ring: rgba(217, 70, 239, 0.5);
 }
 
 @layer base {
@@ -94,4 +94,43 @@
   body {
     @apply bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-primary-foreground;
   }
+}
+
+/* Neonmorphic UI Classes */
+.glass-panel {
+  background: rgba(19, 13, 29, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37),
+              inset 0 0 12px rgba(168, 85, 247, 0.05);
+}
+
+.glass-input {
+  background: rgba(12, 7, 19, 0.6) !important;
+  border: 1px solid rgba(168, 85, 247, 0.2) !important;
+  transition: all 0.3s ease;
+}
+
+.glass-input:focus {
+  border-color: rgba(217, 70, 239, 0.6) !important;
+  box-shadow: 0 0 15px rgba(217, 70, 239, 0.15) !important;
+  outline: none;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.animate-float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-slower {
+  animation: float 12s ease-in-out infinite;
 }

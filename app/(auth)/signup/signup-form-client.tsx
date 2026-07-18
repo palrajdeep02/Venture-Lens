@@ -61,22 +61,22 @@ export default function SignupFormClient() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="space-y-1">
-        <h2 className="text-xl font-serif text-foreground">Registry Intake</h2>
-        <p className="text-xs text-secondary font-mono uppercase tracking-wider">
-          Enlist new operational profile
+        <h2 className="text-2xl font-black bg-gradient-to-r from-primary to-fuchsia-400 bg-clip-text text-transparent">Registry Intake</h2>
+        <p className="text-xs text-muted-foreground/80 font-medium">
+          Create a new analyst profile in the database
         </p>
       </div>
 
       <div className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="name" className="text-xs uppercase font-mono tracking-wider text-secondary">
+          <Label htmlFor="name" className="text-[10px] uppercase font-mono tracking-widest text-muted-foreground/70">
             Analyst Full Name
           </Label>
           <Input
             id="name"
             type="text"
             placeholder="Agent Franklin"
-            className="bg-[#0C1520] border-border text-foreground font-mono focus:border-primary focus:ring-1 focus:ring-primary placeholder-muted-foreground"
+            className="glass-input text-foreground rounded-xl placeholder-muted-foreground/30 font-mono text-xs focus-visible:ring-0"
             {...register("name")}
             disabled={isLoading}
           />
@@ -88,14 +88,14 @@ export default function SignupFormClient() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-xs uppercase font-mono tracking-wider text-secondary">
-            Operational Email
+          <Label htmlFor="email" className="text-[10px] uppercase font-mono tracking-widest text-muted-foreground/70">
+            Analyst Email Address
           </Label>
           <Input
             id="email"
             type="email"
-            placeholder="analyst@venturelens.sys"
-            className="bg-[#0C1520] border-border text-foreground font-mono focus:border-primary focus:ring-1 focus:ring-primary placeholder-muted-foreground"
+            placeholder="analyst@venturelens.com"
+            className="glass-input text-foreground rounded-xl placeholder-muted-foreground/30 font-mono text-xs focus-visible:ring-0"
             {...register("email")}
             disabled={isLoading}
           />
@@ -107,14 +107,14 @@ export default function SignupFormClient() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="password" className="text-xs uppercase font-mono tracking-wider text-secondary">
-            System Password (min 8 chars)
+          <Label htmlFor="password" className="text-[10px] uppercase font-mono tracking-widest text-muted-foreground/70">
+            Create Security Password (min 8 chars)
           </Label>
           <Input
             id="password"
             type="password"
             placeholder="••••••••"
-            className="bg-[#0C1520] border-border text-foreground font-mono focus:border-primary focus:ring-1 focus:ring-primary placeholder-muted-foreground"
+            className="glass-input text-foreground rounded-xl placeholder-muted-foreground/30 font-mono text-xs focus-visible:ring-0"
             {...register("password")}
             disabled={isLoading}
           />
@@ -128,23 +128,23 @@ export default function SignupFormClient() {
 
       <Button
         type="submit"
-        className="w-full bg-primary hover:bg-[#B59140] text-primary-foreground font-mono text-sm tracking-widest uppercase transition-all duration-200"
+        className="w-full bg-gradient-to-r from-primary via-fuchsia-500 to-secondary text-primary-foreground hover:shadow-[0_0_25px_rgba(217,70,239,0.4)] text-xs font-bold tracking-widest uppercase py-3 rounded-xl transition-all duration-300 transform active:scale-[0.98] cursor-pointer"
         disabled={isLoading}
       >
         {isLoading ? (
           <>
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            REGISTERING...
+            REGISTERING PROFILE...
           </>
         ) : (
-          "INITIALIZE REGISTRY"
+          "INITIALIZE AUDIT PROFILE"
         )}
       </Button>
 
       <div className="text-center pt-2">
-        <p className="text-xs font-mono text-secondary">
+        <p className="text-xs font-mono text-muted-foreground/70">
           Already registered?{" "}
-          <Link href="/login" className="text-primary hover:underline font-semibold focus:outline-none">
+          <Link href="/login" className="text-primary hover:text-fuchsia-400 hover:underline font-bold transition-colors duration-250 focus:outline-none">
             SIGN IN NOW
           </Link>
         </p>

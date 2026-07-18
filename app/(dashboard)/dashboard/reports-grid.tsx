@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
 import { toast } from "sonner";
-import { Trash2, ExternalLink, Calendar, Users, Globe, Coins } from "lucide-react";
+import { Trash2, ExternalLink, Calendar, Users, Globe, Coins, FileSpreadsheet } from "lucide-react";
 import { FocusDial } from "@/components/focus-dial";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -76,17 +76,17 @@ export default function ReportsGrid({ initialReports }: ReportsGridProps) {
 
   if (reportsList.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center border border-dashed border-border rounded-lg bg-card/40 p-16 text-center">
+      <div className="flex flex-col items-center justify-center glass-panel border-dashed border-[#A855F7]/30 p-16 rounded-3xl text-center bg-card/10">
         {/* Dimmed dial graphic representing empty state */}
-        <div className="opacity-20 mb-6 transform scale-75">
+        <div className="opacity-15 mb-6 transform scale-75">
           <FocusDial score={0} size={140} showLabel={false} />
         </div>
-        <h3 className="text-lg font-serif text-foreground mb-1">No Readings Logged</h3>
-        <p className="text-xs text-secondary font-mono max-w-sm mb-6">
+        <h3 className="text-lg font-bold text-foreground mb-1">No Readings Logged</h3>
+        <p className="text-xs text-muted-foreground/80 font-mono max-w-sm mb-6">
           THE ANALYSIS REGISTER IS CURRENTLY VACANT. INITIATE A NEW EVALUATION INTAKE.
         </p>
         <Link href="/reports/new">
-          <Button className="bg-primary hover:bg-[#B59140] text-primary-foreground font-mono text-xs tracking-widest uppercase">
+          <Button className="bg-gradient-to-r from-primary to-secondary hover:shadow-[0_0_20px_rgba(217,70,239,0.3)] text-primary-foreground font-mono text-xs font-bold tracking-widest uppercase py-2.5 px-6 rounded-xl cursor-pointer">
             RUN SYSTEM TEST
           </Button>
         </Link>
@@ -103,41 +103,65 @@ export default function ReportsGrid({ initialReports }: ReportsGridProps) {
     <div className="space-y-8">
       {/* Metrics Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="border border-border bg-card/60 p-6 rounded-lg relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute top-0 left-0 w-[2px] h-full bg-primary"></div>
-          <span className="text-[10px] font-mono tracking-widest text-secondary uppercase">
-            REGISTRY SIZE
-          </span>
-          <span className="text-3xl font-mono font-bold mt-2 text-foreground">
-            {String(reportsList.length).padStart(3, "0")}
-          </span>
-          <span className="text-[10px] font-mono text-secondary mt-1 uppercase">
+        <div className="glass-panel p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between border border-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] group hover:border-[#D946EF]/30 transition-all duration-300">
+          <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-[#D946EF]/10 blur-2xl group-hover:bg-[#D946EF]/20 transition-all duration-300"></div>
+          
+          <div className="flex justify-between items-start">
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono tracking-widest text-muted-foreground/80 uppercase">
+                Registry Size
+              </span>
+              <h4 className="text-4xl font-black text-foreground mt-2 tracking-tight group-hover:scale-105 transition-transform duration-300">
+                {String(reportsList.length).padStart(3, "0")}
+              </h4>
+            </div>
+            <div className="p-3 rounded-xl bg-[#D946EF]/10 border border-[#D946EF]/20 text-[#D946EF] shadow-[0_0_15px_rgba(217,70,239,0.1)]">
+              <FileSpreadsheet className="h-5 w-5" />
+            </div>
+          </div>
+          <span className="text-[9px] font-mono text-muted-foreground/60 mt-4 uppercase">
             Active evaluation readings
           </span>
         </div>
 
-        <div className="border border-border bg-card/60 p-6 rounded-lg relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute top-0 left-0 w-[2px] h-full bg-emerald-500"></div>
-          <span className="text-[10px] font-mono tracking-widest text-secondary uppercase">
-            COMPOSITE RATING
-          </span>
-          <span className="text-3xl font-mono font-bold mt-2 text-primary">
-            {avgScore}%
-          </span>
-          <span className="text-[10px] font-mono text-secondary mt-1 uppercase">
-            Mean feasibility rating
+        <div className="glass-panel p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between border border-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] group hover:border-[#06B6D4]/30 transition-all duration-300">
+          <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-[#06B6D4]/10 blur-2xl group-hover:bg-[#06B6D4]/20 transition-all duration-300"></div>
+          
+          <div className="flex justify-between items-start">
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono tracking-widest text-muted-foreground/80 uppercase">
+                Composite Rating
+              </span>
+              <h4 className="text-4xl font-black bg-gradient-to-r from-primary to-[#C084FC] bg-clip-text text-transparent mt-2 tracking-tight group-hover:scale-105 transition-transform duration-300">
+                {avgScore}%
+              </h4>
+            </div>
+            <div className="p-3 rounded-xl bg-[#06B6D4]/10 border border-[#06B6D4]/20 text-[#06B6D4] shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+              <Coins className="h-5 w-5" />
+            </div>
+          </div>
+          <span className="text-[9px] font-mono text-muted-foreground/60 mt-4 uppercase">
+            Mean feasibility score
           </span>
         </div>
 
-        <div className="border border-border bg-card/60 p-6 rounded-lg relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute top-0 left-0 w-[2px] h-full bg-secondary"></div>
-          <span className="text-[10px] font-mono tracking-widest text-secondary uppercase">
-            SCAN QUALITY
-          </span>
-          <span className="text-3xl font-mono font-bold mt-2 text-foreground">
-            OPTIMAL
-          </span>
-          <span className="text-[10px] font-mono text-secondary mt-1 uppercase">
+        <div className="glass-panel p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between border border-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] group hover:border-[#10B981]/30 transition-all duration-300">
+          <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-[#10B981]/10 blur-2xl group-hover:bg-[#10B981]/20 transition-all duration-300"></div>
+          
+          <div className="flex justify-between items-start">
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono tracking-widest text-muted-foreground/80 uppercase">
+                Scan Quality
+              </span>
+              <h4 className="text-4xl font-black text-emerald-400 mt-2 tracking-tight group-hover:scale-105 transition-transform duration-300">
+                OPTIMAL
+              </h4>
+            </div>
+            <div className="p-3 rounded-xl bg-[#10B981]/10 border border-[#10B981]/20 text-[#10B981] shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+              <Globe className="h-5 w-5" />
+            </div>
+          </div>
+          <span className="text-[9px] font-mono text-muted-foreground/60 mt-4 uppercase">
             System running at capacity
           </span>
         </div>
@@ -152,90 +176,77 @@ export default function ReportsGrid({ initialReports }: ReportsGridProps) {
               ? `${report.ideaText.substring(0, 140).trim()}...`
               : report.ideaText;
 
-          // Determine risk/score levels
-          let badgeBorderColor = "border-primary/30";
-          let badgeTextClass = "text-primary";
-          if (report.feasibilityScore < 40) {
-            badgeBorderColor = "border-destructive/30";
-            badgeTextClass = "text-destructive";
-          } else if (report.feasibilityScore < 70) {
-            badgeBorderColor = "border-amber-500/30";
-            badgeTextClass = "text-amber-500/90";
-          }
-
           return (
             <Card
               key={report.id}
-              className="bg-card hover:bg-[#20344A]/80 border-border hover:border-primary/50 transition-all duration-300 relative group"
+              className="glass-panel hover:bg-[#150F24]/30 hover:border-primary/35 transition-all duration-300 relative group rounded-2xl border border-white/5 overflow-hidden flex flex-col"
             >
-              {/* Subtle top indicator */}
-              <div className="absolute top-0 left-4 right-4 h-[1px] bg-border group-hover:bg-primary/50 transition-colors"></div>
+              {/* Dial showcase container (Top section like marketplace art thumbnail) */}
+              <div className="relative h-36 w-full bg-[#10091C]/70 flex items-center justify-center overflow-hidden border-b border-white/5">
+                {/* Radial glow matches rating color */}
+                <div className={`absolute w-28 h-28 rounded-full blur-[25px] opacity-20 ${
+                  report.feasibilityScore >= 70 ? "bg-emerald-500" : report.feasibilityScore >= 40 ? "bg-amber-500" : "bg-red-500"
+                }`}></div>
+                <div className="z-10 group-hover:scale-110 transition-transform duration-300">
+                  <FocusDial score={report.feasibilityScore} size={95} showLabel={true} />
+                </div>
+                {/* Date label in top corner */}
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#07040C]/60 text-[9px] font-mono text-muted-foreground/90 border border-white/5 flex items-center gap-1">
+                  <Calendar className="h-2.5 w-2.5 text-primary" />
+                  <span>{formatDistanceToNow(new Date(report.createdAt), { addSuffix: true })}</span>
+                </div>
+                {/* Purge button floating in top right */}
+                <button
+                  onClick={e => handleDeleteClick(report.id, e)}
+                  className="absolute top-3 right-3 p-1.5 rounded-lg bg-[#07040C]/60 text-muted-foreground hover:text-[#EF4444] hover:bg-[#EF4444]/10 border border-white/5 transition-colors cursor-pointer"
+                  aria-label="Purge"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
 
-              <CardHeader className="flex flex-row items-start justify-between pb-2 gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-mono text-secondary">
-                    <Calendar className="h-3 w-3" />
-                    <span>
-                      {formatDistanceToNow(new Date(report.createdAt), { addSuffix: true })}
-                    </span>
-                  </div>
-                  <CardTitle className="text-base font-serif text-foreground line-clamp-1 mt-1 pr-6">
+              {/* Card Body */}
+              <CardContent className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <CardTitle className="text-base font-black text-foreground line-clamp-1 tracking-tight">
                     {report.ideaText}
                   </CardTitle>
-                </div>
-                <div className="flex-shrink-0 mt-[-4px]">
-                  <FocusDial score={report.feasibilityScore} size={70} showLabel={false} />
-                </div>
-              </CardHeader>
 
-              <CardContent className="space-y-4">
-                <p className="text-xs text-secondary font-mono leading-relaxed line-clamp-2 italic">
-                  &ldquo;{truncatedIdea}&rdquo;
-                </p>
+                  <p className="text-xs text-muted-foreground/90 font-mono leading-relaxed line-clamp-2 italic">
+                    &ldquo;{truncatedIdea}&rdquo;
+                  </p>
+                </div>
 
-                {/* Metadata Row */}
-                <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-border/40 pt-3 text-[10px] font-mono text-secondary">
-                  <div className="flex items-center gap-1">
-                    <Globe className="h-3.5 w-3.5 text-primary" />
-                    <span className="uppercase">Market:</span>
-                    <span className="text-foreground truncate max-w-[100px]">{report.market}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Users className="h-3.5 w-3.5 text-primary" />
-                    <span className="uppercase">Audience:</span>
-                    <span className="text-foreground truncate max-w-[100px]">{report.audience}</span>
-                  </div>
-                  {report.budget && (
-                    <div className="flex items-center gap-1">
-                      <Coins className="h-3.5 w-3.5 text-primary" />
-                      <span className="uppercase">Budget:</span>
-                      <span className="text-foreground truncate max-w-[100px]">{report.budget}</span>
+                <div className="space-y-4">
+                  {/* Metadata Row */}
+                  <div className="grid grid-cols-2 gap-2 border-t border-border/20 pt-3.5 text-[9px] font-mono text-muted-foreground/80">
+                    <div className="flex items-center gap-1.5 bg-[#0C0617]/50 py-1.5 px-2.5 rounded-lg border border-white/5">
+                      <Globe className="h-3 w-3 text-secondary" />
+                      <span className="truncate">{report.market}</span>
                     </div>
-                  )}
-                </div>
+                    <div className="flex items-center gap-1.5 bg-[#0C0617]/50 py-1.5 px-2.5 rounded-lg border border-white/5">
+                      <Users className="h-3 w-3 text-primary" />
+                      <span className="truncate">{report.audience}</span>
+                    </div>
+                    {report.budget && (
+                      <div className="flex items-center gap-1.5 bg-[#0C0617]/50 py-1.5 px-2.5 rounded-lg border border-white/5 col-span-2">
+                        <Coins className="h-3 w-3 text-amber-400" />
+                        <span className="truncate">BUDGET: {report.budget}</span>
+                      </div>
+                    )}
+                  </div>
 
-                {/* Action Buttons */}
-                <div className="flex items-center justify-between border-t border-border/40 pt-3">
-                  <Link href={`/reports/${report.id}`} className="focus:outline-none">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-xs font-mono text-primary hover:text-[#B59140] hover:bg-[#C9A24B]/10 p-0 h-auto gap-1"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                      VIEW REPORT
-                    </Button>
-                  </Link>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={e => handleDeleteClick(report.id, e)}
-                    className="text-xs font-mono text-secondary hover:text-destructive hover:bg-destructive/10 p-2 h-auto gap-1"
-                    aria-label={`Delete record for ${report.ideaText.substring(0, 20)}`}
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                    PURGE
-                  </Button>
+                  {/* Place Bid style CTA Button */}
+                  <div className="border-t border-border/20 pt-3.5">
+                    <Link href={`/reports/${report.id}`} className="w-full block focus:outline-none">
+                      <Button
+                        className="w-full bg-gradient-to-r from-primary to-fuchsia-600 hover:shadow-[0_0_20px_rgba(217,70,239,0.4)] text-primary-foreground text-xs font-bold tracking-widest uppercase py-2.5 rounded-xl transition-all duration-300 cursor-pointer text-center"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5 mr-1 inline-block" />
+                        VIEW FULL ANALYSIS
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -245,12 +256,12 @@ export default function ReportsGrid({ initialReports }: ReportsGridProps) {
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={reportToDelete !== null} onOpenChange={open => !open && setReportToDelete(null)}>
-        <DialogContent className="bg-card border-border text-foreground font-mono">
+        <DialogContent className="glass-panel bg-[#0D0814]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_0_50px_rgba(168,85,247,0.25)] text-foreground font-mono">
           <DialogHeader>
-            <DialogTitle className="font-serif text-lg text-foreground uppercase tracking-wide">
+            <DialogTitle className="font-bold text-lg text-foreground uppercase tracking-wide">
               Confirm Data Purge
             </DialogTitle>
-            <DialogDescription className="text-xs text-secondary mt-2">
+            <DialogDescription className="text-xs text-muted-foreground/80 mt-2">
               WARNING: THIS ACTION CANNOT BE UNDONE. PURGING THIS RECORD WILL PERMANENTLY ERASE THE
               FEASIBILITY DATA AND HISTORICAL READOUTS FROM SYSTEM DATABASE.
             </DialogDescription>
@@ -259,14 +270,14 @@ export default function ReportsGrid({ initialReports }: ReportsGridProps) {
             <Button
               variant="outline"
               onClick={() => setReportToDelete(null)}
-              className="bg-[#0C1520] border-border hover:bg-muted font-mono text-xs"
+              className="bg-[#10071C] border-border/40 hover:bg-muted/10 font-mono text-xs rounded-xl"
               disabled={isDeleting}
             >
               ABORT
             </Button>
             <Button
               onClick={handleConfirmDelete}
-              className="bg-destructive hover:bg-[#C93B3B] text-foreground font-mono text-xs"
+              className="bg-gradient-to-r from-red-600 to-red-500 hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] text-foreground font-mono text-xs rounded-xl cursor-pointer"
               disabled={isDeleting}
             >
               {isDeleting ? "PURGING..." : "EXECUTE PURGE"}

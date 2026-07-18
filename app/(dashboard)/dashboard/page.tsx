@@ -26,9 +26,10 @@ export default async function DashboardPage() {
     .orderBy(desc(reports.createdAt));
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0F1B2B] relative">
-      {/* Background aesthetic grid markings */}
-      <div className="absolute inset-0 pointer-events-none opacity-5 bg-[linear-gradient(to_right,#5B7A99_1px,transparent_1px),linear-gradient(to_bottom,#5B7A99_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    <div className="flex flex-col min-h-screen bg-[#07040A] relative overflow-hidden">
+      {/* Background aesthetic neon blur nebulas */}
+      <div className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-primary/5 blur-[100px] pointer-events-none animate-float-slow"></div>
+      <div className="absolute bottom-[20%] right-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-secondary/10 blur-[120px] pointer-events-none animate-float-slower"></div>
 
       <Navigation />
 
@@ -36,15 +37,15 @@ export default async function DashboardPage() {
         {/* Header section */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border/40 pb-6">
           <div className="space-y-1">
-            <h1 className="text-3xl font-serif font-bold text-foreground">
+            <h1 className="text-3xl font-black bg-gradient-to-r from-primary to-fuchsia-400 bg-clip-text text-transparent">
               Operational Readings
             </h1>
-            <p className="text-xs font-mono text-secondary uppercase tracking-widest">
-              Historical business analysis scans
+            <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">
+              Historical business analysis scans registry
             </p>
           </div>
           <Link href="/reports/new" className="self-start sm:self-auto focus:outline-none">
-            <Button className="bg-primary hover:bg-[#B59140] text-primary-foreground font-mono text-xs tracking-widest uppercase gap-2">
+            <Button className="bg-gradient-to-r from-primary via-fuchsia-500 to-secondary text-primary-foreground hover:shadow-[0_0_20px_rgba(217,70,239,0.3)] transition-all duration-300 font-mono text-xs font-bold tracking-widest uppercase gap-2 py-5 px-5 rounded-xl cursor-pointer">
               <Plus className="h-4 w-4" />
               NEW ANALYSIS INTAKE
             </Button>
