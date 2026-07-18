@@ -1,0 +1,59 @@
+import React from "react";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { db } from "@/lib/db";
+import { reports } from "@/db/schema";
+import { desc, eq } from "drizzle-orm";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
+import { Navigation } from "@/components/navigation";
+import ReportsGrid from "./reports-grid";
+
+export default async function DashboardPage() {
+  const session = await getServerSession(authOptions);
+
+  if (!session || !session.user?.id) {
+    redirect("/login");
+  }
+
+  // Direct database query scoped to current user session
+  const userReports = await db
+    .select()
+    .from(reports)
+    .where(eq(reports.userId, session.user.id))
+    .orderBy(desc(reports.createdAt));
+
+  return (
+    <div className="flex flex-col min-h-screen bg-[#0F1B2B] relative">
+      {/* Background aesthetic grid markings */}
+      <div className="absolute inset-0 pointer-events-none opacity-5 bg-[linear-gradient(to_right,#5B7A99_1px,transparent_1px),linear-gradient(to_bottom,#5B7A99_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+
+      <Navigation />
+
+      <main className="flex-1 max-w-6xl w-full mx-auto p-4 md:p-8 z-10 space-y-8">
+        {/* Header section */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border/40 pb-6">
+          <div className="space-y-1">
+            <h1 className="text-3xl font-serif font-bold text-foreground">
+              Operational Readings
+            </h1>
+            <p className="text-xs font-mono text-secondary uppercase tracking-widest">
+              Historical business analysis scans
+            </p>
+          </div>
+          <Link href="/reports/new" className="self-start sm:self-auto focus:outline-none">
+            <Button className="bg-primary hover:bg-[#B59140] text-primary-foreground font-mono text-xs tracking-widest uppercase gap-2">
+              <Plus className="h-4 w-4" />
+              NEW ANALYSIS INTAKE
+            </Button>
+          </Link>
+        </div>
+
+        {/* Reports grid component */}
+        <ReportsGrid initialReports={userReports} />
+      </main>
+    </div>
+  );
+}

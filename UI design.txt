@@ -1,0 +1,27 @@
+For a feasibility/analysis tool, I'd steer away from generic SaaS dashboard clichés and lean into the "lens" idea itself — precision instrument, optics, focus. Here's a design direction:
+
+## Design concept: "Instrument Panel"
+
+**Color palette**
+- `#0F1B2B` — deep ink navy (background)
+- `#1C2E42` — panel surface (cards)
+- `#E8ECF1` — off-white text
+- `#C9A24B` — brass/amber accent (the "focus ring" color — used for the score, CTAs, active states)
+- `#5B7A99` — muted steel blue (secondary text, borders)
+- `#E4574A` — warning red (only for low feasibility scores/risks)
+
+Think optical instrument or blueprint drafting table, not another purple-gradient SaaS dashboard.
+
+**Typography**
+- Display: a geometric serif like **Fraunces** (or **Newsreader**) for the feasibility score and headlines — gives it a "verdict from an analyst" gravitas
+- Body: **Inter** or **IBM Plex Sans** for everything else — clean, technical
+- Data/mono: **IBM Plex Mono** for scores, dates, market/budget metadata — reinforces the "instrument reading" feel
+
+**Layout signature**
+The feasibility score isn't a progress bar — it's rendered like a **focus dial / aperture ring** (concentric arcs, like a camera lens or old radio dial), with the score in the display serif at the center. This becomes your one memorable element — every report detail page centers on it.
+
+**Structure ideas**
+- Dashboard: reports as a grid of "instrument cards" — dark panel, thin brass hairline border, score dial in corner, idea snippet in mono/serif mix
+- New Analysis form: framed like a lab intake sheet — labeled fields with small caps labels above inputs, generous spacing, feels deliberate not chatty
+- Report detail: score dial dominates top-left, verdict in large serif type beside it, risks listed as a numbered instrument checklist (numbering justified here — risks are literally ranked/sequential)
+- Empty state: "No readings yet." with a subtle dimmed dial graphic — ties back to the instrument metaphor instead of a generic illustration
