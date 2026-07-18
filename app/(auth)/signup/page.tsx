@@ -27,9 +27,6 @@ export default async function SignupPage() {
         </div>
 
         <div className="glass-panel p-8 rounded-2xl relative">
-          {/* Subtle neon glowing accent stripe in corner */}
-          <div className="absolute top-0 right-6 h-[3px] w-16 bg-gradient-to-r from-primary to-secondary rounded-full shadow-[0_0_15px_rgba(217,70,239,0.5)]"></div>
-          
           <SignupFormClient />
         </div>
       </div>
