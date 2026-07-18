@@ -46,7 +46,7 @@ describe("Validation Schemas & Utilities", () => {
         ideaText: "A decentralized platform for sharing compute resources among AI researchers.",
         market: "Global AI Tech Hubs",
         audience: "Startup developers and researchers",
-        budget: "$50,000 - $200,000",
+        budget: "₹5,00,000 - ₹20,00,000",
       };
       const result = reportFormSchema.safeParse(validPayload);
       expect(result.success).toBe(true);

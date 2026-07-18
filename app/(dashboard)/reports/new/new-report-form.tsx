@@ -216,11 +216,11 @@ export default function NewReportForm() {
                   {...register("budget")}
                 >
                   <option value="" className="bg-card text-muted-foreground">Select capital budget range (optional)</option>
-                  <option value="Under $10,000" className="bg-card">Under $10,000</option>
-                  <option value="$10,000 - $50,000" className="bg-card">$10,000 - $50,000</option>
-                  <option value="$50,000 - $200,000" className="bg-card">$50,000 - $200,000</option>
-                  <option value="$200,000 - $1,000,000" className="bg-card">$200,000 - $1,000,000</option>
-                  <option value="Over $1,000,000" className="bg-card">Over $1,000,000</option>
+                  <option value="Under ₹1,00,000" className="bg-card">Under ₹1,00,000 (1 Lakh)</option>
+                  <option value="₹1,00,000 - ₹5,00,000" className="bg-card">₹1,00,000 - ₹5,00,000 (1-5 Lakhs)</option>
+                  <option value="₹5,00,000 - ₹20,00,000" className="bg-card">₹5,00,000 - ₹20,00,000 (5-20 Lakhs)</option>
+                  <option value="₹20,00,000 - ₹1,00,00,000" className="bg-card">₹20,00,000 - ₹1,00,00,000 (20 L - 1 Cr)</option>
+                  <option value="Over ₹1,00,00,000" className="bg-card">Over ₹1,00,00,000 (1 Cr+)</option>
                 </select>
                 <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-secondary">
                   <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">

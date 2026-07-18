@@ -96,7 +96,7 @@ describe("Reports API Route Integration", () => {
       ideaText: "A decentralized compute resource platform for AI researchers.",
       market: "Global AI Hubs",
       audience: "Researchers and developers",
-      budget: "$50,000 - $200,000",
+      budget: "₹5,00,000 - ₹20,00,000",
       feasibilityScore: 85,
       marketDemand: "Strong demand identified for decentralized resources.",
       competition: "Plurality of niche competitors but space remains open.",
@@ -123,7 +123,7 @@ describe("Reports API Route Integration", () => {
         ideaText: "A decentralized compute resource platform for AI researchers.",
         market: "Global AI Hubs",
         audience: "Researchers and developers",
-        budget: "$50,000 - $200,000",
+        budget: "₹5,00,000 - ₹20,00,000",
       }),
     });
 
