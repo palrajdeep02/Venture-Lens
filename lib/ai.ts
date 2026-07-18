@@ -1,4 +1,4 @@
-import { generateObject } from "ai";
+import { generateText } from "ai";
 import { groq } from "@ai-sdk/groq";
 import { openai } from "@ai-sdk/openai";
 import { z } from "zod";
@@ -21,7 +21,23 @@ export const feasibilitySchema = z.object({
 
 export type FeasibilityReport = z.infer<typeof feasibilitySchema>;
 
-const SYSTEM_PROMPT = `You are a pragmatic startup analyst. Given a business idea, target market, target audience, and optional budget, produce an honest, critical feasibility assessment. Do not be overly optimistic — flag real risks. Base your reasoning on general market logic, competitive dynamics, and audience fit. Be specific to the idea given, not generic. Always return valid structured data matching the required schema.`;
+const SYSTEM_PROMPT = `You are a pragmatic startup analyst. Given a business idea, target market, target audience, and optional budget, produce an honest, critical feasibility assessment. Do not be overly optimistic — flag real risks. Base your reasoning on general market logic, competitive dynamics, and audience fit. Be specific to the idea given, not generic.
+
+You must respond ONLY with a valid JSON object matching the following structure:
+{
+  "feasibilityScore": number, // integer from 0 to 100
+  "marketDemand": string, // 2-3 sentences
+  "competition": string, // 2-3 sentences, naming competitor types
+  "risks": [
+    {
+      "risk": string,
+      "mitigation": string
+    }
+  ], // 3 to 5 items
+  "verdict": string // 2-3 sentences summary verdict
+}
+
+Ensure all keys and string values are enclosed in double quotes (valid JSON). Do not include markdown code block formatting (like \`\`\`json). Respond with only the raw string starting with '{' and ending with '}'.`;
 
 export async function generateFeasibilityReport({
   ideaText,
@@ -56,12 +72,20 @@ Assess this idea's feasibility. Provide:
     throw new Error("No AI API provider key is configured. Please provide GROQ_API_KEY or OPENAI_API_KEY.");
   }
 
-  const { object } = await generateObject({
+  // Invoke model via generateText (JSON Mode fallback)
+  const { text } = await generateText({
     model,
-    schema: feasibilitySchema,
     system: SYSTEM_PROMPT,
     prompt: userPrompt,
   });
 
-  return object;
+  // Clean code blocks if returned in raw text
+  let cleanedText = text.trim();
+  if (cleanedText.startsWith("```")) {
+    cleanedText = cleanedText.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
+  }
+
+  // Parse and validate object structure using Zod schema
+  const parsed = JSON.parse(cleanedText);
+  return feasibilitySchema.parse(parsed);
 }
