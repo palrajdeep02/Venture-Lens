@@ -116,3 +116,6 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 2. **Result Caching**: Cache report outputs in an in-memory database (e.g. Upstash Redis) using normalized hash keys of the `ideaText + market + audience` inputs to prevent redundant LLM invocations and costs.
 3. **Distributed Rate Limiting**: Move the in-memory rate limiter to a shared Redis instance to enforce consistent rate limits across multiple horizontally scaled serverless server workers.
 4. **Neon Connection Pooling**: Use Neon's serverless transaction pooler connection endpoint (`-pooler` suffix in URL) to manage database connections efficiently under high concurrent serverless request loads.
+
+## The website is deployed here
+https://venture-lens-six.vercel.app/
