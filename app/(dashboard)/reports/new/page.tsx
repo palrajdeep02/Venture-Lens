@@ -13,13 +13,14 @@ export default async function NewReportPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0F1B2B] relative">
-      {/* Background grid markings */}
-      <div className="absolute inset-0 pointer-events-none opacity-5 bg-[linear-gradient(to_right,#5B7A99_1px,transparent_1px),linear-gradient(to_bottom,#5B7A99_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    <div className="flex flex-col min-h-screen bg-[#07040A] relative overflow-hidden">
+      {/* Background aesthetic neon blur nebulas */}
+      <div className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-primary/5 blur-[100px] pointer-events-none animate-float-slow"></div>
+      <div className="absolute bottom-[20%] right-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-secondary/10 blur-[120px] pointer-events-none animate-float-slower"></div>
 
       <Navigation />
 
-      <main className="flex-1 max-w-3xl w-full mx-auto p-4 md:p-8 z-10">
+      <main className="flex-1 max-w-6xl w-full mx-auto p-4 md:p-8 z-10">
         <NewReportForm />
       </main>
     </div>

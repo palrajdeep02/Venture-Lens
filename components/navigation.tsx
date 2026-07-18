@@ -35,13 +35,6 @@ export function Navigation() {
               <LayoutDashboard className="h-3.5 w-3.5 text-primary" />
               <span>DASHBOARD</span>
             </Link>
-            <Link
-              href="/reports/new"
-              className="flex items-center gap-1.5 hover:text-foreground transition-colors py-1 focus:outline-none"
-            >
-              <ClipboardList className="h-3.5 w-3.5 text-secondary" />
-              <span>NEW AUDIT</span>
-            </Link>
           </nav>
         )}
 
@@ -60,11 +53,12 @@ export function Navigation() {
             <div className="h-5 w-[1px] bg-white/10 hidden sm:block"></div>
 
             <Button
+              variant="ghost"
               onClick={() => signOut({ callbackUrl: "/login" })}
-              className="border border-primary/50 hover:border-primary text-primary hover:text-primary-foreground hover:bg-primary/20 font-mono text-[10px] font-bold tracking-widest uppercase py-2 px-4 rounded-full transition-all duration-300 shadow-[0_0_15px_rgba(217,70,239,0.15)] hover:shadow-[0_0_20px_rgba(217,70,239,0.3)] cursor-pointer"
+              className="border border-primary/50 hover:border-primary text-primary hover:bg-primary/10 font-mono text-[10px] font-bold tracking-widest uppercase py-2 px-4 rounded-full transition-all duration-300 shadow-[0_0_15px_rgba(217,70,239,0.15)] hover:shadow-[0_0_20px_rgba(217,70,239,0.3)] cursor-pointer flex items-center gap-1.5"
               aria-label="Sign Out"
             >
-              <LogOut className="h-3 w-3 mr-1.5 inline-block" />
+              <LogOut className="h-3.5 w-3.5" />
               <span>DISCONNECT</span>
             </Button>
           </div>

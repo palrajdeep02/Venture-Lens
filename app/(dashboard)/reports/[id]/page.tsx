@@ -46,177 +46,160 @@ export default async function ReportDetailsPage({ params }: RouteParams) {
   const risksList = (report.risks as RiskItem[]) || [];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0F1B2B] relative">
-      {/* Background grid markings */}
-      <div className="absolute inset-0 pointer-events-none opacity-5 bg-[linear-gradient(to_right,#5B7A99_1px,transparent_1px),linear-gradient(to_bottom,#5B7A99_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    <div className="flex flex-col min-h-screen bg-[#07040A] relative overflow-hidden">
+      {/* Background aesthetic neon blur nebulas */}
+      <div className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-primary/5 blur-[100px] pointer-events-none animate-float-slow"></div>
+      <div className="absolute bottom-[20%] right-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-secondary/10 blur-[120px] pointer-events-none animate-float-slower"></div>
 
       <Navigation />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto p-4 md:p-8 z-10 space-y-8">
+      <main className="flex-1 max-w-[1400px] w-full mx-auto p-4 md:p-8 z-10 space-y-8">
         
         {/* Navigation actions bar */}
-        <div className="flex items-center justify-between border-b border-border/40 pb-4">
-          <Link href="/dashboard" className="inline-flex items-center gap-2 text-xs font-mono text-secondary hover:text-primary transition-colors focus:outline-none">
-            <ArrowLeft className="h-3.5 w-3.5" />
-            BACK TO OPERATION LOG
+        <div className="flex items-center justify-between border-b border-white/5 pb-4">
+          <Link href="/dashboard" className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground/80 hover:text-primary transition-colors focus:outline-none group">
+            <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform" />
+            <span>BACK TO OPERATION LOG</span>
           </Link>
           <DeleteReportButton id={report.id} />
         </div>
 
-        {/* Top Verdict Row: Score Dial and Verdict text */}
-        <div className="border border-border bg-card rounded-lg p-6 md:p-8 flex flex-col md:flex-row items-center md:items-stretch gap-8 relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-8 h-[2px] w-16 bg-primary"></div>
+        {/* 2-Column Control Deck Layout for optimal visibility */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Dial on the left */}
-          <div className="flex items-center justify-center border border-border/30 rounded-lg p-6 bg-[#0C1520]/50 shrink-0 min-w-[200px]">
-            <FocusDial score={report.feasibilityScore} size={150} showLabel={true} />
+          {/* Column 1: Scanner Telemetry & Input parameters (col-span-4) */}
+          <div className="lg:col-span-4 glass-panel bg-[#0B0515]/80 p-6 rounded-3xl border border-white/10 flex flex-col justify-between min-h-[500px] shadow-[0_8px_32px_0_rgba(0,0,0,0.5)]">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b border-white/5 pb-3">
+                <span className="text-[9px] font-mono font-bold text-primary uppercase tracking-widest">
+                  [SCAN_TELEMETRY]
+                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10B981]"></span>
+              </div>
+              
+              {/* Dial component */}
+              <div className="flex items-center justify-center py-5 bg-[#0E071A]/40 rounded-2xl border border-white/5">
+                <FocusDial score={report.feasibilityScore} size={160} showLabel={true} />
+              </div>
+            </div>
+
+            {/* Inputs list in Column 1 */}
+            <div className="space-y-4 mt-6 pt-4 border-t border-white/5 font-mono text-[10px]">
+              <span className="text-[8px] uppercase tracking-wider text-muted-foreground/45 block mb-1">
+                Input variables
+              </span>
+              <div className="space-y-3">
+                <div>
+                  <span className="text-primary font-bold block mb-1">[01] BUSINESS IDEA</span>
+                  <p className="text-foreground leading-relaxed bg-[#0A0514]/70 p-4 rounded-xl border border-white/5 text-[11px] min-h-[180px] max-h-[300px] overflow-y-auto italic scrollbar-thin">
+                    &ldquo;{report.ideaText}&rdquo;
+                  </p>
+                </div>
+                <div className="flex justify-between items-center py-2 border-b border-white/5">
+                  <span className="text-secondary font-bold flex items-center gap-1">
+                    <Globe className="h-3 w-3" />
+                    MARKET:
+                  </span>
+                  <span className="text-foreground truncate max-w-[170px] font-semibold">{report.market}</span>
+                </div>
+                <div className="flex justify-between items-center py-2 border-b border-white/5">
+                  <span className="text-primary font-bold flex items-center gap-1">
+                    <Users className="h-3 w-3" />
+                    AUDIENCE:
+                  </span>
+                  <span className="text-foreground truncate max-w-[170px] font-semibold">{report.audience}</span>
+                </div>
+                <div className="flex justify-between items-center py-2">
+                  <span className="text-amber-400 font-bold flex items-center gap-1">
+                    <Coins className="h-3 w-3" />
+                    BUDGET:
+                  </span>
+                  <span className="text-foreground truncate max-w-[170px] font-semibold">{report.budget || "N/A"}</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Verdict Text beside it */}
-          <div className="flex-1 flex flex-col justify-between space-y-4">
-            <div className="space-y-2">
-              <span className="text-[10px] font-mono tracking-widest text-primary uppercase font-bold">
-                SYSTEM VERDICT READOUT
-              </span>
-              <h2 className="text-xl md:text-2xl font-serif font-semibold text-foreground leading-relaxed">
+          {/* Column 2: Comprehensive Evaluation Deck (col-span-8) */}
+          <div className="lg:col-span-8 space-y-6">
+            
+            {/* System Verdict Card */}
+            <div className="glass-panel rounded-3xl p-6 md:p-8 relative overflow-hidden bg-[#0B0515]/65 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)] space-y-4">
+              <div className="flex items-center justify-between border-b border-white/5 pb-3">
+                <span className="text-[9px] font-mono tracking-widest text-primary uppercase font-bold bg-[#D946EF]/10 border border-[#D946EF]/20 px-2.5 py-1 rounded-lg inline-block">
+                  SYSTEM VERDICT READOUT
+                </span>
+                <div className="text-[9px] font-mono text-muted-foreground/60 flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10B981]"></span>
+                  <span>CALIBRATION CONFIRMED</span>
+                </div>
+              </div>
+              <h2 className="text-base md:text-lg font-sans font-bold text-foreground leading-relaxed">
                 {report.verdict}
               </h2>
             </div>
-            <div className="text-[10px] font-mono text-secondary border-t border-border/40 pt-4 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
-              <span>CALIBRATION CONFIRMED: SCAN REPLICABLE</span>
-            </div>
-          </div>
-        </div>
 
-        {/* Section divider */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          {/* Left panel: Target Intake Variables */}
-          <div className="md:col-span-1 space-y-6">
-            <div className="space-y-1">
-              <h3 className="text-xs font-mono uppercase tracking-widest text-secondary font-bold">
-                INTAKE VARIABLES
-              </h3>
-              <p className="text-[10px] font-mono text-secondary/60 uppercase">
-                Original scanning configurations
-              </p>
-            </div>
-
-            <div className="border border-border bg-card/40 rounded-lg p-6 space-y-6 font-mono text-xs text-secondary">
-              
-              <div className="space-y-2">
-                <span className="text-[9px] uppercase tracking-widest text-primary block">
-                  [01] BUSINESS IDEA
-                </span>
-                <p className="text-foreground leading-relaxed bg-[#0C1520]/50 p-3 rounded border border-border/20 max-h-[220px] overflow-y-auto italic">
-                  &ldquo;{report.ideaText}&rdquo;
-                </p>
-              </div>
-
-              <div className="space-y-2 border-t border-border/20 pt-4">
-                <span className="text-[9px] uppercase tracking-widest text-primary block flex items-center gap-1.5">
-                  <Globe className="h-3.5 w-3.5" />
-                  [02] TARGET MARKET Context
-                </span>
-                <span className="text-foreground font-semibold block bg-[#0C1520]/50 px-3 py-2 rounded border border-border/20 truncate">
-                  {report.market}
-                </span>
-              </div>
-
-              <div className="space-y-2 border-t border-border/20 pt-4">
-                <span className="text-[9px] uppercase tracking-widest text-primary block flex items-center gap-1.5">
-                  <Users className="h-3.5 w-3.5" />
-                  [03] TARGET DEMOGRAPHIC
-                </span>
-                <span className="text-foreground font-semibold block bg-[#0C1520]/50 px-3 py-2 rounded border border-border/20 truncate">
-                  {report.audience}
-                </span>
-              </div>
-
-              <div className="space-y-2 border-t border-border/20 pt-4">
-                <span className="text-[9px] uppercase tracking-widest text-primary block flex items-center gap-1.5">
-                  <Coins className="h-3.5 w-3.5" />
-                  [04] FUNDING BUDGET
-                </span>
-                <span className="text-foreground font-semibold block bg-[#0C1520]/50 px-3 py-2 rounded border border-border/20 truncate">
-                  {report.budget || "Not provided"}
-                </span>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Right panel: Analysis Output */}
-          <div className="md:col-span-2 space-y-8">
-            
             {/* Market & Competition Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
               {/* Market Demand Card */}
-              <Card className="bg-card border-border relative">
-                <div className="absolute top-0 left-0 w-full h-[1px] bg-border"></div>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-xs font-mono uppercase tracking-widest text-secondary flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary" />
-                    Market Demand
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-xs font-mono leading-relaxed text-foreground/90">
+              <div className="glass-panel bg-[#0E081A]/35 hover:bg-[#150E26]/40 transition-colors border border-white/5 rounded-2xl p-6 relative shadow-[0_4px_24px_rgba(0,0,0,0.2)] space-y-3">
+                <div className="text-xs font-mono uppercase tracking-widest text-primary flex items-center gap-1.5 font-bold border-b border-white/5 pb-2">
+                  <CheckCircle className="h-4 w-4 text-primary" />
+                  Market Demand
+                </div>
+                <p className="text-[12px] font-mono leading-relaxed text-muted-foreground/90">
                   {report.marketDemand}
-                </CardContent>
-              </Card>
+                </p>
+              </div>
 
               {/* Competition Card */}
-              <Card className="bg-card border-border relative">
-                <div className="absolute top-0 left-0 w-full h-[1px] bg-border"></div>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-xs font-mono uppercase tracking-widest text-secondary flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary" />
-                    Competition Landscape
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-xs font-mono leading-relaxed text-foreground/90">
+              <div className="glass-panel bg-[#0E081A]/35 hover:bg-[#150E26]/40 transition-colors border border-white/5 rounded-2xl p-6 relative shadow-[0_4px_24px_rgba(0,0,0,0.2)] space-y-3">
+                <div className="text-xs font-mono uppercase tracking-widest text-secondary flex items-center gap-1.5 font-bold border-b border-white/5 pb-2">
+                  <CheckCircle className="h-4 w-4 text-secondary" />
+                  Competition Landscape
+                </div>
+                <p className="text-[12px] font-mono leading-relaxed text-muted-foreground/90">
                   {report.competition}
-                </CardContent>
-              </Card>
+                </p>
+              </div>
 
             </div>
 
-            {/* Risk & Mitigation Checklist */}
+            {/* Risk & Mitigation Matrix */}
             <div className="space-y-4">
-              <div className="space-y-1">
-                <h3 className="text-xs font-mono uppercase tracking-widest text-secondary font-bold">
-                  CONSTRAINTS & RISK CHECKLIST
-                </h3>
-                <p className="text-[10px] font-mono text-secondary/60 uppercase">
-                  Identified issues ranked with concrete mitigation options
-                </p>
+              <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">
+                  [RISK_MITIGATION_MATRIX]
+                </span>
+                <span className="text-[9px] font-mono text-muted-foreground/50 uppercase">
+                  {risksList.length} items cataloged
+                </span>
               </div>
 
               <div className="space-y-4">
                 {risksList.map((item, index) => (
                   <div
                     key={index}
-                    className="border border-border/60 bg-card rounded-lg p-5 flex items-start gap-4 relative"
+                    className="glass-panel border border-white/5 bg-[#0F0A1D]/25 hover:bg-[#180F2C]/35 rounded-2xl p-5 flex items-start gap-4 transition-colors"
                   >
-                    <div className="flex-shrink-0 flex items-center justify-center h-8 w-8 rounded bg-destructive/10 border border-destructive/20 font-mono text-xs font-bold text-destructive">
+                    <div className="flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-lg bg-[#EF4444]/10 border border-[#EF4444]/25 font-mono text-xs font-bold text-[#EF4444] shadow-[0_0_12px_rgba(239,68,68,0.15)]">
                       {String(index + 1).padStart(2, "0")}
                     </div>
-                    <div className="space-y-3 font-mono text-xs">
+                    <div className="space-y-3 font-mono text-[11px] flex-1">
                       <div>
-                        <span className="text-[9px] uppercase tracking-widest text-destructive font-bold block mb-1">
+                        <span className="text-[9px] uppercase tracking-widest text-[#EF4444] font-bold block mb-1">
                           IDENTIFIED RISK
                         </span>
-                        <p className="text-foreground leading-relaxed font-semibold">
+                        <p className="text-foreground leading-relaxed font-bold">
                           {item.risk}
                         </p>
                       </div>
-                      <div className="border-t border-border/20 pt-2.5">
+                      <div className="border-t border-white/5 pt-2.5">
                         <span className="text-[9px] uppercase tracking-widest text-primary font-bold block mb-1">
-                          MITIGATION COUNTER-MEASURE
+                          MITIGATION MEASURE
                         </span>
-                        <p className="text-secondary leading-relaxed">
+                        <p className="text-muted-foreground/95 leading-relaxed">
                           {item.mitigation}
                         </p>
                       </div>
@@ -227,9 +210,7 @@ export default async function ReportDetailsPage({ params }: RouteParams) {
             </div>
 
           </div>
-
         </div>
-
       </main>
     </div>
   );
